@@ -13,6 +13,10 @@ const developToc: TocConfig = {
           title: "데이터·파이프라인 구조",
           href: "/docs/develop/tadak/architecture",
         },
+        {
+          title: "키보드 데이터",
+          href: "/docs/develop/tadak/keyboard",
+        },
       ],
     },
     {
