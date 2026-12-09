@@ -1,11 +1,10 @@
 import Image from "next/image";
-import IMEAppIcon from "@/public/IMEAppIcon.png";
+import mockups from "@/public/images/welcome/mockups.png";
 
 export default function Home() {
   return (
     <>
       <h2>타닥</h2>
-      <Image src={IMEAppIcon} width="100" height="100" alt="App icon" className="my-4 mx-auto" />
       <p><strong>타닥</strong>은 macOS와 iOS용 한글 입력기입니다. 김용묵 님께서 개발하신 <a href="http://moogi.new21.org/prg4.html">날개셋 한글 입력기</a>와의 호환을 목표로 개발되어, 자유로운 한글 낱자·음절 조합 메커니즘과 폭넓은 배열 사용자화 기능을 제공합니다.</p>
       <div className="my-6 flex flex-col items-center gap-y-2">
         <div className="flex flex-row gap-x-2">
@@ -21,6 +20,7 @@ export default function Home() {
           >iOS 버전 다운로드</a>
         </div>
         <p className="text-center text-sm text-gray-500 dark:text-zinc-400">macOS 버전: macOS 26.0 이상 지원. Intel 칩과 Apple Silicon을 모두 지원합니다. iOS 버전: iOS/iPadOS 26.0 이상 지원.</p>
+        <Image src={mockups} alt="MacBook, iPad, iPhone에서 타닥을 사용하는 모습." />
       </div>
       <h3>다양한 배열 지원</h3>
       <p>표준 두벌식, 세벌식 3-90, 3-91 배열뿐 아니라, 여러 종류의 자판들을 지원합니다.</p>
