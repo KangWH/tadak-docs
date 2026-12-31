@@ -61,7 +61,7 @@ export function KeyboardDevicePicker() {
   const [ isExpanded, setIsOpened ] = useState(false)
 
   return (
-    <div className={`w-full mx-auto px-4 py-2 fixed bottom-0 ${isExpanded ? 'z-1' : ''} left-1/2 -translate-x-1/2 flex flex-col lg:flex-row items-center justify-center bg-gradient-to-b from-white/0 via-white ${isExpanded ? 'via-10% lg:via-30%' : 'via-30%'} to-white`}>
+    <div className={`w-full mx-auto px-4 py-2 fixed bottom-0 ${isExpanded ? 'z-1' : ''} left-1/2 -translate-x-1/2 flex flex-col lg:flex-row items-center justify-center bg-gradient-to-b from-white/0 via-white dark:from-black/0 dark:via-black ${isExpanded ? 'via-10% lg:via-30%' : 'via-30%'} to-white dark:to-black`}>
       <div className="hidden lg:block">레이아웃 방식:</div>
       {keyboardDevices.map(item => {
         const selected = device === item.id
