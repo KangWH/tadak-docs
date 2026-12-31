@@ -1,4 +1,5 @@
-import { KeyLabel } from "@/app/components/keyboard";
+import { KeyLabel } from "@/app/components/keyboard"
+import { VirtualKeyLabel } from "@/app/components/virtualKeyboard"
 
 export const twoSetLayout: KeyLabel[][] = [
   [
@@ -56,7 +57,194 @@ export const twoSetLayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+export const twoSetPhone: VirtualKeyLabel[][] = [
+  [
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
+  ],
+  [
+    {width: 0.5, content: {kind: 'empty'}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
+    {width: 0.5, content: {kind: 'empty'}},
+  ],
+  [
+    {width: 1.3, content: {kind: 'special', labelData: 'shift'}},
+    {width: 0.2, content: {kind: 'empty'}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
+    {width: 0.2, content: {kind: 'empty'}},
+    {width: 1.3, content: {kind: 'special', labelData: 'delete'}},
+  ],
+]
+export const twoSetPad9: VirtualKeyLabel[][] = [
+  [
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
+    {content: {kind: 'special', labelData: 'delete'}, width: 1.25},
+  ],
+  [
+    {content: {kind: 'empty'}, width: 0.5},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
+    {content: {kind: 'special', labelData: 'return'}, width: 1.75},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'shift'}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: ','}], topLabels: [{label: '!'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '.'}], topLabels: [{label: '?'}]}}},
+    {content: {kind: 'special', labelData: 'shift'}, width: 1.25},
+  ],
+]
+export const twoSetPad11: VirtualKeyLabel[][] = [
+  [
+    {content: {kind: 'special', labelData: 'tab'}, width: 1.25},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
+    {content: {kind: 'special', labelData: 'delete'}, width: 1.25},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'caps'}, width: 1.5},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
+    {content: {kind: 'special', labelData: 'return'}, width: 2},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'shift'}, width: 2},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: ','}], topLabels: [{label: '!'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '.'}], topLabels: [{label: '?'}]}}},
+    {content: {kind: 'special', labelData: 'shift'}, width: 1.5},
+  ],
+]
+export const twoSetPad13: VirtualKeyLabel[][] = [
+  [
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '1'}], topLabels: [{label: '!'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '2'}], topLabels: [{label: '@'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '3'}], topLabels: [{label: '#'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '4'}], topLabels: [{label: '$'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '5'}], topLabels: [{label: '%'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '6'}], topLabels: [{label: '^'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '7'}], topLabels: [{label: '&'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '8'}], topLabels: [{label: '*'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '9'}], topLabels: [{label: '('}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '0'}], topLabels: [{label: ')'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '-'}], topLabels: [{label: '_'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '='}], topLabels: [{label: '+'}]}}},
+    {content: {kind: 'special', labelData: 'delete'}, width: 1.5},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'tab'}, width: 1.5},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '['}], topLabels: [{label: '{'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: ']'}], topLabels: [{label: '}'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '\\'}], topLabels: [{label: '|'}]}}},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'caps'}, width: 1.75},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: ';'}], topLabels: [{label: ':'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: "'"}], topLabels: [{label: '"'}]}}},
+    {content: {kind: 'special', labelData: 'return'}, width: 1.75},
+  ],
+  [
+    {content: {kind: 'special', labelData: 'shift'}, width: 2.25},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: ','}], topLabels: [{label: '<'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]}}},
+    {content: {kind: 'label', labelData: {bottomLabels: [{label: "/"}], topLabels: [{label: '?'}]}}},
+    {content: {kind: 'special', labelData: 'shift'}, width: 2.25},
+  ],
+]
+
 export const twoSetOldLayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -113,7 +301,8 @@ export const twoSetOldLayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+
 export const twoSetNorthLayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -170,7 +359,8 @@ export const twoSetNorthLayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+
 export const dugyeobELayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -227,7 +417,8 @@ export const dugyeobELayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+
 export const dugyeobEExtendedLayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -284,7 +475,8 @@ export const dugyeobEExtendedLayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+
 export const dujulELayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -341,7 +533,8 @@ export const dujulELayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}], topLabels: [{label: '?'}]},
   ],
-];
+]
+
 export const dujulEExtendedLayout: KeyLabel[][] = [
   [
     {keyCode: '`', bottomLabels: [{label: '₩'}], topLabels: [{label: '~'}]},
@@ -398,4 +591,4 @@ export const dujulEExtendedLayout: KeyLabel[][] = [
     {keyCode: '.', bottomLabels: [{label: '.'}], topLabels: [{label: '>'}]},
     {keyCode: '/', bottomLabels: [{label: '/'}, {label: '(⇧)'}], topLabels: [{label: '?'}]},
   ],
-];
+]

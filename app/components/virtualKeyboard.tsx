@@ -40,8 +40,9 @@ function getSpecialKeyLabel(type: SpecialKeyType) {
 }
 
 export interface VirtualKeyLabel {
-  width?: number;
+  keyCode?: string;
   content: VirtualKeyContent;
+  width?: number;
 }
 
 export default function VirtualKeyboard(props: VirtualKeyboardProps) {
@@ -74,11 +75,11 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
     {props.labelData[0].map((key, column) => {
       switch (key.content.kind) {
         case 'label':
-          return (<Key key={column} labelData={key.content.labelData} hideTopLabels={props.hideTopLabels} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+          return (<Key key={key.keyCode ?? `0-${column}`} labelData={key.content.labelData} hideTopLabels={props.hideTopLabels} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
         case 'special':
-          return (<SpecialKey key={column} label={getSpecialKeyLabel(key.content.labelData)} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+          return (<SpecialKey key={key.keyCode ?? `0-${column}`} label={getSpecialKeyLabel(key.content.labelData)} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
         default:
-          return (<div key={column} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+          return (<div key={`0-${column}`} className="transition-[width_height] duration-500" style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
       }
     })}
   </div>
@@ -88,11 +89,11 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
       {rowData.map((key, column) => {
         switch (key.content.kind) {
           case 'label':
-            return (<Key key={column} labelData={key.content.labelData} hideTopLabels={props.hideTopLabels} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+            return (<Key key={key.keyCode ?? `${row}-${column}`} labelData={key.content.labelData} hideTopLabels={props.hideTopLabels} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
           case 'special':
-            return (<SpecialKey key={column} label={getSpecialKeyLabel(key.content.labelData)} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+            return (<SpecialKey key={key.keyCode ?? `${row}-${column}`} label={getSpecialKeyLabel(key.content.labelData)} flexibleSized={true} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
           default:
-            return (<div key={column} style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
+            return (<div key={`${row}-${column}`} className="transition-[width_height] duration-500" style={{ flex: `0 0 ${(key.width ?? 1) / maxWidth * 100}%` }} />)
         }
       })}
     </div>

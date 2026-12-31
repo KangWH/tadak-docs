@@ -1,8 +1,14 @@
+'use client'
+
 import Keyboard from "@/app/components/keyboard";
-import { threeSet2015Layout, threeSet2015OldLayout, threeSet390Layout, threeSet390NoShiftLayout, threeSet391Layout, threeSet393Layout, threeSetD2Layout, threeSetD2OldLayout, threeSetP2Layout, threeSetP3Layout } from "./threeSetKongLayouts";
+import { threeSet2015Layout, threeSet2015OldLayout, threeSet390Layout, threeSet390NoShiftLayout, threeSet390Pad9, threeSet390Phone, threeSet391Layout, threeSet393Layout, threeSetD2Layout, threeSetD2OldLayout, threeSetP2Layout, threeSetP3Layout } from "./threeSetKongLayouts";
 import TableOfContents, { type TocConfig } from "@/app/components/table-of-contents";
+import { useKeyboardDevice } from "@/app/components/keyboardDevice";
+import VirtualKeyboard from "@/app/components/virtualKeyboard";
 
 export default function Layouts() {
+  const { device, setDevice: _ } = useKeyboardDevice()
+
   const toc: TocConfig = {
     title: "목차",
     items: [
@@ -48,7 +54,20 @@ export default function Layouts() {
       <p>다만, 2010년대 이후 신세벌식과 비슷한 방식의 중-종성 갈마들이를 도입하려는 시도가 진행되고 있습니다. 기존 공병우 세벌식 배열의 사용 습관을 크게 해치지 않으면서, 드물게 사용되는 종성의 입력을 보다 편리하게 할 수 있습니다. 공병우 세벌식 배열에는 주로 검지와 중지로 누르는 키에만 갈마들이가 적용되고 있습니다.</p>
       
       <h3 id="three-set-390">세벌식 3-90</h3>
-      <Keyboard labelData={threeSet390Layout} />
+      {(() => {
+        switch (device) {
+          case 'phone':
+            return <VirtualKeyboard labelData={threeSet390Phone} />
+          case 'pad9':
+            return <VirtualKeyboard labelData={threeSet390Pad9} keyboardType="pad9" />
+          case 'pad11':
+            return <VirtualKeyboard labelData={threeSet390Pad9} keyboardType="pad11" />
+          case 'pad13':
+            return <VirtualKeyboard labelData={threeSet390Pad9} keyboardType="pad13" />
+          default:
+            return <Keyboard labelData={threeSet390Layout} />
+        }
+      })()}
       <p>1990년에 발표된 세벌식 배열입니다. 자주 사용되는 겹받침은 <code>shift</code> 키를 사용하여 한 타에 입력할 수 있으며, ASCII의 모든 기호를 입력할 수 있습니다.</p>
       <p>기계식 타자기의 작동 방식을 계승하여, 모음 ㅘ, ㅙ, ㅚ를 입력할 때의 ㅗ와 ㅝ, ㅞ, ㅟ를 입력할 때의 ㅜ는 오른손으로 입력하는 것이 정석입니다. 그러나 타닥을 포함한 대부분의 한글 입력기는 왼손으로 입력하는 것도 지원합니다.</p>
       <h3 id="three-set-noshift">세벌식 순아래</h3>

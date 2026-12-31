@@ -1,7 +1,10 @@
+'use client'
+
 import TableOfContents, { type TocConfig } from "@/app/components/table-of-contents";
 import VirtualKeyboard, { VirtualKeyLabel } from "@/app/components/virtualKeyboard";
 import { cheonjiin, cheonjiinPlus, dujulESimple, dujulESimplePad11, dujulESimplePad9, motorola, muiSimple, muiSimplePad11, muiSimplePad9, naratgeul, twoSetSimple, twoSetSimplePad11, twoSetSimplePad9, vega } from "./mobileTwoSetLayouts";
 import Link from "next/link";
+import { useKeyboardDevice } from "@/app/components/keyboardDevice";
 
 const toc: TocConfig = {
   title: "목차",
@@ -24,140 +27,8 @@ const toc: TocConfig = {
         { title: "두줄이 단모음", href: "#dujul-e-simple" },
       ]
     },
-    // {
-    //   title: "제스처 배열", href: "#gesture",
-    //   children: [
-    //     { title: "모아키", href: "#moakey" },
-    //   ]
-    // },
   ],
 }
-
-let twoSetPhone: VirtualKeyLabel[][] = [
-  [
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
-  ],
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {width: 1.3, content: {kind: 'special', labelData: 'shift'}},
-    {width: 0.2, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
-    {width: 0.2, content: {kind: 'empty'}},
-    {width: 1.3, content: {kind: 'special', labelData: 'delete'}},
-  ],
-]
-
-let twoSetPad9: VirtualKeyLabel[][] = [
-  [
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'delete'}, width: 1.25},
-  ],
-  [
-    {content: {kind: 'empty'}, width: 0.5},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'return'}, width: 1.75},
-  ],
-  [
-    {content: {kind: 'special', labelData: 'shift'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: ','}], topLabels: [{label: '!'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: '.'}], topLabels: [{label: '?'}]}}},
-    {content: {kind: 'special', labelData: 'shift'}, width: 1.25},
-  ],
-]
-
-let twoSetPad11: VirtualKeyLabel[][] = [
-  [
-    {content: {kind: 'special', labelData: 'tab'}, width: 1.25},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'consonant'}], topLabels: [{label: 'ㅃ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'consonant'}], topLabels: [{label: 'ㅆ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'consonant'}], topLabels: [{label: 'ㄸ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'consonant'}], topLabels: [{label: 'ㄲ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'consonant'}], topLabels: [{label: 'ㅉ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'delete'}, width: 1.25},
-  ],
-  [
-    {content: {kind: 'special', labelData: 'caps'}, width: 1.5},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'return'}, width: 2},
-  ],
-  [
-    {content: {kind: 'special', labelData: 'shift'}, width: 2},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'consonant'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: ','}], topLabels: [{label: '!'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: '.'}], topLabels: [{label: '?'}]}}},
-    {content: {kind: 'special', labelData: 'shift'}, width: 1.5},
-  ],
-]
 
 let phoneThreeSet390: VirtualKeyLabel[][] = [
   [
@@ -262,6 +133,8 @@ let shinThreeSetPhone: VirtualKeyLabel[][] = [
 ]
 
 export default function Layouts() {
+  const { device, setDevice: _ } = useKeyboardDevice()
+
   return (
     <article>
       <h2>모바일용 두벌식</h2>
@@ -302,25 +175,46 @@ export default function Layouts() {
 
       <h3 id="simple">단모음 배열</h3>
       <h4 id="two-set-simple">두벌식 표준 단모음</h4>
-      <VirtualKeyboard labelData={twoSetSimple} hideTopLabels={true} />
-      {/* <VirtualKeyboard labelData={twoSetSimplePad9} keyboardType="pad9" hideTopLabels={true} /> */}
-      {/* <VirtualKeyboard labelData={twoSetSimplePad11} keyboardType="pad11" hideTopLabels={true} /> */}
+      {(() => {
+        switch (device) {
+          case 'pad11':
+          case 'pad13':
+            return <VirtualKeyboard labelData={twoSetSimplePad11} keyboardType="pad11" hideTopLabels={true} />
+          case 'pad9':
+            return <VirtualKeyboard labelData={twoSetSimplePad9} keyboardType="pad9" hideTopLabels={true} />
+          default:
+            return <VirtualKeyboard labelData={twoSetSimple} hideTopLabels={true} />
+        }
+      })()}
       <p>Google이 개발한 배열로, 표준 두벌식 배열에서 이중모음 키 <code>ㅑ</code>·<code>ㅕ</code>·<code>ㅛ</code>·<code>ㅠ</code>를 없애고 단모음 키만 남긴 배열입니다. 이중모음을 입력하려면 단모음을 연타하면 됩니다. Shift 키도 없으며, 쌍자음은 홑자음 키를 연타하여 입력합니다.</p>
       <h4 id="mui-simple">무이단모음</h4>
-      <VirtualKeyboard labelData={muiSimple} hideTopLabels={true} />
-      {/* <VirtualKeyboard labelData={muiSimplePad9} keyboardType="pad9" hideTopLabels={true} /> */}
-      {/* <VirtualKeyboard labelData={muiSimplePad11} keyboardType="pad11" hideTopLabels={true} /> */}
+      {(() => {
+        switch (device) {
+          case 'pad11':
+          case 'pad13':
+            return <VirtualKeyboard labelData={muiSimplePad11} keyboardType="pad11" hideTopLabels={true} />
+          case 'pad9':
+            return <VirtualKeyboard labelData={muiSimplePad9} keyboardType="pad9" hideTopLabels={true} />
+          default:
+            return <VirtualKeyboard labelData={muiSimple} hideTopLabels={true} />
+        }
+      })()}
       <p>무이가 두벌식 표준 단모음 배열을 기반으로, 키 수를 더 줄인 배열입니다. <code>ㅂ</code>&nbsp;키를 하단으로 옮겼으며, 사용 빈도가 낮은 자음인 ㅊ과 ㅍ은 각각 <code>ㅌㅊ</code>과 <code>ㅎㅍ</code>&nbsp;키를 연타하여 입력하도록 하였습니다.</p>
       <p><a href="https://story.pxd.co.kr/962" target="_blank">자세한 정보 ›</a></p>
       <h4 id="dujul-e-simple">두줄이 단모음</h4>
-      <VirtualKeyboard labelData={dujulESimple} hideTopLabels={true} />
-      {/* <VirtualKeyboard labelData={dujulESimplePad9} keyboardType="pad9" hideTopLabels={true} /> */}
-      {/* <VirtualKeyboard labelData={dujulESimplePad11} keyboardType="pad11" hideTopLabels={true} /> */}
+      {(() => {
+        switch (device) {
+          case 'pad11':
+          case 'pad13':
+            return <VirtualKeyboard labelData={dujulESimplePad11} keyboardType="pad11" hideTopLabels={true} />
+          case 'pad9':
+            return <VirtualKeyboard labelData={dujulESimplePad9} keyboardType="pad9" hideTopLabels={true} />
+          default:
+            return <VirtualKeyboard labelData={dujulESimple} hideTopLabels={true} />
+        }
+      })()}
       <p>신세기가 개발한 <Link href="./#dujul-e">두줄이</Link> 배열의 단모음 버전입니다. 두벌식 표준 단모음 배열과 비교하였을 때, <code>ㅆ</code>&nbsp;키가 추가되어 키가 1개 더 많습니다. ㅆ을 제외한 나머지 쌍자음 ㄲ·ㄸ·ㅃ·ㅉ은 각각 <code>ㄱ</code>·<code>ㄷ</code>·<code>ㅂ</code>·<code>ㅈ</code>&nbsp;키를 연타하여 입력합니다.</p>
       <p><a href="https://blog.naver.com/eekdland/224252538464" target="_blank">자세한 정보 ›</a></p>
-
-      {/* <h3 id="gesture">제스처 배열</h3> */}
-      {/* <h4 id="moakey">모아키 (지원 예정)</h4> */}
     </article>
   )
 }
