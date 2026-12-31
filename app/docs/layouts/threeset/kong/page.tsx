@@ -77,18 +77,18 @@ export default function Layouts() {
       <p>세벌식 3-2015 배열을 바탕으로 옛한글 지원을 추가한 배열입니다. 현대 한글용 배열과 달리 갈마들이가 적용되지 않았으며, 편의성 조합 규칙이나 윗글쇠 겹받침 입력 기능도 지원되지 않습니다.</p>
       <p><a href="https://cafe.daum.net/3bulsik/JMKX/36" target="_blank">자세한 정보 ›</a></p>
       <h3 id="three-set-p">세벌식 3-P2, 3-P3 (지원 예정)</h3>
-      <Keyboard labelData={threeSetP2Layout} />
-      <Keyboard labelData={threeSetP3Layout} />
+      <Keyboard name="세벌식 3-P2" labelData={threeSetP2Layout} />
+      <Keyboard name="세벌식 3-P3" labelData={threeSetP3Layout} />
       <p>2015년에 팥알이 발표한 세벌식 배열입니다. 3-90을 바탕으로 <code>ㅐ</code>와 <code>ㅓ</code> 키의 자리가 바뀌었으며, 세벌식 3-2015 배열과 동일한 방식의 갈마들이가 적용되어 있습니다. 3-P2(위쪽)는 숫자가 두 행, 3-P3(아래쪽)은 숫자가 세 행에 걸쳐 배치되어 있습니다. 오른쪽 <code>ㅗ</code>와 <code>ㅜ</code> 키를 사용한 기호 확장 기능이 존재합니다.</p>
       <p>중성 ㅒ는 <code>ㅒ</code> 키를 직접 누르는 것뿐 아니라, <code>ㅣ</code>+<code>ㅐ</code>나 <code>ㅐ</code>+<code>ㅐ</code>로도 입력할 수 있습니다.</p>
       <p><a href="https://pat.im/1128" target="_blank">자세한 정보 ›</a></p>
       <h3 id="three-set-d2">세벌식 3-D2 (지원 예정)</h3>
-      <Keyboard labelData={threeSetD2Layout} />
+      <Keyboard name="세벌식 3-D2" labelData={threeSetD2Layout} />
       <p>2021년에 DS1TPT가 발표한 세벌식 배열입니다. 3-90을 바탕으로 갈마들이가 적용된 배열입니다. 갈마들이 작동 방식은 세벌식 3-2015와 동일합니다. <code>Caps lock</code>&nbsp;키를 사용한 기호 확장 기능이 존재합니다.</p>
       <p>중성 ㅒ는 <code>ㅒ</code> 키를 직접 누르는 것뿐 아니라, <code>ㅐ</code>+<code>ㅐ</code>로도 입력할 수 있습니다.</p>
       <p><a href="https://ds1tpt.tistory.com/16" target="_blank">자세한 정보 ›</a></p>
       <h4 id="three-set-d2-old">세벌식 3-D2 옛한글 (지원 예정)</h4>
-      <Keyboard labelData={threeSetD2OldLayout} />
+      <Keyboard name="세벌식 3-D2 옛한글" labelData={threeSetD2OldLayout} />
       <p>세벌식 3-D2에 옛한글 입력 기능을 추가한 배열입니다. 거성 방점은 <code style={{fontFamily: 'var(--font-old-hangul)'}}> 〮</code>&nbsp;키를 두 번 눌러 입력합니다.</p>
       <p><a href="https://ds1tpt.tistory.com/16" target="_blank">자세한 정보 ›</a></p>
     </article>

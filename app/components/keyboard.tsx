@@ -1,3 +1,5 @@
+import KeyboardFrame from "./keyboardFrame";
+
 export type LabelType = 'leading' | 'vowel' | 'trailing' | 'consonant' | 'tone' | 'normal';
 
 export interface KeyLabelEntry {
@@ -20,6 +22,8 @@ interface KeyProps {
 }
 
 interface KeyboardProps {
+  /** 저장할 이미지의 이름. 생략하면 바로 앞에 있는 제목을 사용합니다. */
+  name?: string;
   labelData: KeyLabel[][];
 }
 
@@ -90,45 +94,43 @@ export function SpecialKey(props: SpecialKeyProps) {
 
 export default function Keyboard(props: KeyboardProps) {
   return (
-    <div className="-mx-4 -mt-4 p-4 flex flex-row overflow-x-auto">
-      <div className="p-0.5 lg:p-0.75 bg-gray-200 dark:bg-zinc-700 rounded-lg shadow-lg dark:shadow-white/10">
-        <div className="flex flex-row">
-          {props.labelData[0].map(key => (
-            <Key key={key.keyCode} labelData={key} />
-          ))}
-          <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌫" />
-        </div>
-        <div className="flex flex-row">
-          <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⇥" />
-          {props.labelData[1].map(key => (
-            <Key key={key.keyCode} labelData={key} />
-          ))}
-        </div>
-        <div className="flex flex-row">
-          <SpecialKey widthClass="w-17.5 md:w-21 lg:w-26.25" label="⇪" />
-          {props.labelData[2].map(key => (
-            <Key key={key.keyCode} labelData={key} />
-          ))}
-          <SpecialKey widthClass="w-17.5 md:w-21 lg:w-26.25" label="↩" />
-        </div>
-        <div className="flex flex-row">
-          <SpecialKey widthClass="w-22.5 md:w-27 lg:w-33.75" label="⇧" />
-          {props.labelData[3].map(key => (
-            <Key key={key.keyCode} labelData={key} />
-          ))}
-          <SpecialKey widthClass="w-22.5 md:w-27 lg:w-33.75" label="⇧" />
-        </div>
-        <div className="flex flex-row">
-          <SpecialKey label="fn" />
-          <SpecialKey label="⌃" />
-          <SpecialKey label="⌥" />
-          <SpecialKey widthClass="w-12.5 md:w-15 lg:w-18.75" label="⌘" />
-          <SpecialKey widthClass="w-60 md:w-72 lg:w-90" label="" />
-          <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌘" />
-          <SpecialKey widthClass="w-12.5 md:w-15 lg:w-18.75" label="⌥" />
-          <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌃" />
-        </div>
+    <KeyboardFrame name={props.name} className="p-0.5 lg:p-0.75 bg-gray-200 dark:bg-zinc-700 rounded-lg shadow-lg dark:shadow-white/10">
+      <div className="flex flex-row">
+        {props.labelData[0].map(key => (
+          <Key key={key.keyCode} labelData={key} />
+        ))}
+        <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌫" />
       </div>
-    </div>
+      <div className="flex flex-row">
+        <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⇥" />
+        {props.labelData[1].map(key => (
+          <Key key={key.keyCode} labelData={key} />
+        ))}
+      </div>
+      <div className="flex flex-row">
+        <SpecialKey widthClass="w-17.5 md:w-21 lg:w-26.25" label="⇪" />
+        {props.labelData[2].map(key => (
+          <Key key={key.keyCode} labelData={key} />
+        ))}
+        <SpecialKey widthClass="w-17.5 md:w-21 lg:w-26.25" label="↩" />
+      </div>
+      <div className="flex flex-row">
+        <SpecialKey widthClass="w-22.5 md:w-27 lg:w-33.75" label="⇧" />
+        {props.labelData[3].map(key => (
+          <Key key={key.keyCode} labelData={key} />
+        ))}
+        <SpecialKey widthClass="w-22.5 md:w-27 lg:w-33.75" label="⇧" />
+      </div>
+      <div className="flex flex-row">
+        <SpecialKey label="fn" />
+        <SpecialKey label="⌃" />
+        <SpecialKey label="⌥" />
+        <SpecialKey widthClass="w-12.5 md:w-15 lg:w-18.75" label="⌘" />
+        <SpecialKey widthClass="w-60 md:w-72 lg:w-90" label="" />
+        <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌘" />
+        <SpecialKey widthClass="w-12.5 md:w-15 lg:w-18.75" label="⌥" />
+        <SpecialKey widthClass="w-15 md:w-18 lg:w-22.5" label="⌃" />
+      </div>
+    </KeyboardFrame>
   )
 }

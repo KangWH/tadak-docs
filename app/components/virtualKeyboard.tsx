@@ -1,6 +1,9 @@
+import KeyboardFrame from "./keyboardFrame";
 import { Key, KeyLabel, SpecialKey } from "./keyboard";
 
 interface VirtualKeyboardProps {
+  /** 저장할 이미지의 이름. 생략하면 바로 앞에 있는 제목을 사용합니다. */
+  name?: string;
   keyboardType?: VirtualKeyboardType
   labelData: VirtualKeyLabel[][];
   hideTopLabels?: boolean;
@@ -96,80 +99,78 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
   ))
 
   return (
-    <div className="-mx-4 -mt-4 p-4 flex flex-row overflow-x-auto">
-      <div className={`${keyboardWidthClass} ${keyboardHeightClass} p-0.5 lg:p-0.75 bg-gray-200 dark:bg-zinc-700 rounded-lg shadow-lg dark:shadow-white/10 flex transition-[width_height_padding] duration-500`}>
-        {(props.keyboardType == 'keypad' || props.keyboardType == 'keypadWithSyllableBreak') ? (
-          <div className="flex-1 grid" style={{ gridTemplateRows: `repeat(${props.labelData.length}, 1fr)`, gridTemplateColumns: `repeat(${maxWidth + 2}, 1fr)` }}>
-            {props.keyboardType == 'keypad' ? (
-              <>
-                <SpecialKey widthClass="" label="#123" flexibleSized={true} style={{ gridArea: '1 / 1 / 2 / 2' }} />
-                <SpecialKey widthClass="" label="ABC" flexibleSized={true} style={{ gridArea: '2 / 1 / 3 / 2' }} />
-                <SpecialKey widthClass="" label="한글" flexibleSized={true} style={{ gridArea: '3 / 1 / 4 / 2' }} />
-              </>
-            ) : (
-              <>
-                <SpecialKey widthClass="" label="→" flexibleSized={true} style={{ gridArea: '1 / 1 / 2 / 2' }} />
-                <SpecialKey widthClass="" label="#123" flexibleSized={true} style={{ gridArea: '2 / 1 / 3 / 2' }} />
-                <SpecialKey widthClass="" label="ABC" flexibleSized={true} style={{ gridArea: '3 / 1 / 4 / 2' }} />
-              </>
-            )}
-            <SpecialKey widthClass="" label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ gridArea: '4 / 1 / 5 / 2' }} />
-            <SpecialKey widthClass="" label={getSpecialKeyLabel('delete')} flexibleSized={true} style={{ gridArea: `1 / 5 / 2 / 6` }} />
-            <SpecialKey widthClass="" label={getSpecialKeyLabel('return')} flexibleSized={true} style={{ gridArea: `2 / 5 / 4 / 6` }} />
-            <SpecialKey widthClass="" label="스페이스" flexibleSized={true} style={{ gridArea: `4 / 5 / 5 / 6` }} />
+    <KeyboardFrame name={props.name} className={`${keyboardWidthClass} ${keyboardHeightClass} p-0.5 lg:p-0.75 bg-gray-200 dark:bg-zinc-700 rounded-lg shadow-lg dark:shadow-white/10 flex transition-[width_height_padding] duration-500`}>
+      {(props.keyboardType == 'keypad' || props.keyboardType == 'keypadWithSyllableBreak') ? (
+        <div className="flex-1 grid" style={{ gridTemplateRows: `repeat(${props.labelData.length}, 1fr)`, gridTemplateColumns: `repeat(${maxWidth + 2}, 1fr)` }}>
+          {props.keyboardType == 'keypad' ? (
+            <>
+              <SpecialKey widthClass="" label="#123" flexibleSized={true} style={{ gridArea: '1 / 1 / 2 / 2' }} />
+              <SpecialKey widthClass="" label="ABC" flexibleSized={true} style={{ gridArea: '2 / 1 / 3 / 2' }} />
+              <SpecialKey widthClass="" label="한글" flexibleSized={true} style={{ gridArea: '3 / 1 / 4 / 2' }} />
+            </>
+          ) : (
+            <>
+              <SpecialKey widthClass="" label="→" flexibleSized={true} style={{ gridArea: '1 / 1 / 2 / 2' }} />
+              <SpecialKey widthClass="" label="#123" flexibleSized={true} style={{ gridArea: '2 / 1 / 3 / 2' }} />
+              <SpecialKey widthClass="" label="ABC" flexibleSized={true} style={{ gridArea: '3 / 1 / 4 / 2' }} />
+            </>
+          )}
+          <SpecialKey widthClass="" label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ gridArea: '4 / 1 / 5 / 2' }} />
+          <SpecialKey widthClass="" label={getSpecialKeyLabel('delete')} flexibleSized={true} style={{ gridArea: `1 / 5 / 2 / 6` }} />
+          <SpecialKey widthClass="" label={getSpecialKeyLabel('return')} flexibleSized={true} style={{ gridArea: `2 / 5 / 4 / 6` }} />
+          <SpecialKey widthClass="" label="스페이스" flexibleSized={true} style={{ gridArea: `4 / 5 / 5 / 6` }} />
 
-            <div className="flex flex-col" style={{gridArea: `1 / 2 / ${props.labelData.length + 1} / ${maxWidth + 2}`}}>
-              {topRowMatrix}
-              {mainKeyMatrix}
-            </div>
-          </div>
-        ) : (
-          <div className="flex-1 flex flex-col">
+          <div className="flex flex-col" style={{gridArea: `1 / 2 / ${props.labelData.length + 1} / ${maxWidth + 2}`}}>
             {topRowMatrix}
             {mainKeyMatrix}
-            <div className="flex-1 flex flex-row">
-              {(props.keyboardType == 'phone' || props.keyboardType == undefined) && (
-                <>
-                  <SpecialKey widthClass="" label="123" flexibleSized={true} style={{ flex: '0 0 12.5%'}} />
-                  <SpecialKey widthClass="" label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: '0 0 12.5%' }} />
-                  <SpecialKey widthClass="" label="" flexibleSized={true} style={{ flexGrow: 1 }} />
-                  <SpecialKey widthClass="" label={getSpecialKeyLabel('return')} flexibleSized={true} style={{ flex: '0 0 25%' }} />
-                </>
-              )}
-              {props.keyboardType == 'pad9' && (
-                <>
-                  <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
-                  <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
-                  <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
-                  <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
-                </>
-              )}
-              {props.keyboardType == 'pad11' && (
-                <>
-                  <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
-                  <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
-                  <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
-                  <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
-                </>
-              )}
-              {props.keyboardType == 'pad13' && (
-                <>
-                  <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
-                  <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
-                  <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
-                  <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
-                  <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
-                </>
-              )}
-            </div>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      ) : (
+        <div className="flex-1 flex flex-col">
+          {topRowMatrix}
+          {mainKeyMatrix}
+          <div className="flex-1 flex flex-row">
+            {(props.keyboardType == 'phone' || props.keyboardType == undefined) && (
+              <>
+                <SpecialKey widthClass="" label="123" flexibleSized={true} style={{ flex: '0 0 12.5%'}} />
+                <SpecialKey widthClass="" label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: '0 0 12.5%' }} />
+                <SpecialKey widthClass="" label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                <SpecialKey widthClass="" label={getSpecialKeyLabel('return')} flexibleSized={true} style={{ flex: '0 0 25%' }} />
+              </>
+            )}
+            {props.keyboardType == 'pad9' && (
+              <>
+                <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
+                <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
+                <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
+              </>
+            )}
+            {props.keyboardType == 'pad11' && (
+              <>
+                <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
+                <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
+                <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
+              </>
+            )}
+            {props.keyboardType == 'pad13' && (
+              <>
+                <SpecialKey label={getSpecialKeyLabel('globe')} flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
+                <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
+                <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
+                <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </KeyboardFrame>
   )
 }
