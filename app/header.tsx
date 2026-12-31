@@ -8,7 +8,7 @@ const nav = [
   { href: "/docs/mac", label: "macOS 입력기" },
   { href: "/docs/iphone", label: "iOS 키보드" },
   { href: "/docs/editor", label: "편집기" },
-  // { href: "/docs/develop", label: "개발 문서" },
+  { href: "/docs/develop", label: "개발 문서" },
 ] as const;
 
 function MenuIcon({ open }: { open: boolean }) {

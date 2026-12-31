@@ -69,7 +69,7 @@ export default function FrameworkPage() {
           <p>사용자의 입력을 동작으로 변환하는 정보를 저장하는 클래스. 하드웨어 키보드에서는 키 코드와 조합 키의 상태에 따른 사전 형태로 구성되어 있으며, 가상 키보드의 경우 2차원 배열로 구성되어 있습니다. 가상 키보드에서는 기기 크기별로 다른 배열을 사용합니다.</p>
         </li>
         <li>
-          <p><code>class OutputProcessorData</code></p>
+          <p><code>class <Link href="./framework/outputprocessordata">OutputProcessorData</Link></code></p>
           <p><code>InputProcessorData</code>에서 얻은 동작을 어떻게 처리할지 정의합니다. 키보드 데이터의 출력 처리 방식에 따라 동작을 바로 출력할 수도 있으며, 내부 오토마타 상태에 따라 여러 입력을 조합하여 다른 문자를 출력할 수도 있습니다.</p>
         </li>
       </ul>
