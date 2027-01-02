@@ -67,7 +67,7 @@ export default function Layouts() {
       <h3 id="shin-three-set-2003">수정 신세벌식</h3>
       <LayoutKeyboard layout={shinThreeSet2003} />
       <p>2003년 박경남이 발표한 신세벌식 배열입니다. 신세벌식 원안을 바탕으로 중성과 종성의 배치를 개선하였으며, 윗글쇠의 빈 자리에 문장 부호가 추가되었습니다.</p>
-      <h3 id="shin-three-set-2015">신세벌식 2015 (지원 예정)</h3>
+      <h3 id="shin-three-set-2015">신세벌식 2015</h3>
       <LayoutKeyboard layout={shinThreeSet2015} />
       <p>2015년 소인배가 공개한 신세벌식 배열입니다. 다른 신세벌식 배열과는 달리 종성의 배치가 신세벌식 원안과 크게 다르며, 한글 조합 중이 아닐 때 왼손의 키는 중성을 입력합니다.</p>
 
@@ -120,12 +120,12 @@ export default function Layouts() {
       </ul>
       <p><a href="https://pat.im/1136" target="_blank">자세한 정보 ›</a></p>
       
-      <h3 id="shin-three-set-hs">신세벌식 HS (지원 예정)</h3>
+      <h3 id="shin-three-set-hs">신세벌식 HS</h3>
       <LayoutKeyboard layout={shinThreeSetHS} />
       <p>2023년 공개된 신세벌식 배열입니다. 신세벌식 P2 배열을 바탕으로 모음의 배치를 공병우 배열과 동일하게 되돌리고, 한글을 더 편리하게 입력할 수 있도록 개선한 배열입니다. 초성 ㅋ과 ㅌ의 위치가 특징적입니다.</p>
       <p><a href="https://m.blog.naver.com/PostView.naver?blogId=starload5993&logNo=223039276796&navType=by" target="_blank">자세한 정보 ›</a></p>
       
-      <h3 id="cham-shin-three-set">참신세벌식 (지원 예정)</h3>
+      <h3 id="cham-shin-three-set">참신세벌식</h3>
       <LayoutKeyboard layout={chamShinThreeSet} />
       <p>기존 신세벌식 배열의 낱자 배치를 기반으로 하지 않고, 낱자 배치를 새롭게 설계한 배열입니다. 기존의 신세벌식 배열과 마찬가지로 오른손으로 초성을, 왼손으로 중·종성을 입력합니다. 참신세벌식(위쪽)은 숫자 행에 한글 낱자 키가 배치되지 않았지만, 참신세벌식D(아래쪽)는 왼손 검지의 부담을 줄이기 위하여 종성 3개를 숫자 행에 배치하였습니다.</p>
       <ul>
@@ -166,7 +166,7 @@ export default function Layouts() {
         </li>
       </ul>
       <p><a href="https://cafe.daum.net/3bulsik/JMKX/147" target="_blank">자세한 정보 ›</a></p>
-      <h4 id="cham-shin-three-set-d">참신세벌식D (지원 예정)</h4>
+      <h4 id="cham-shin-three-set-d">참신세벌식D</h4>
       <LayoutKeyboard layout={chamShinThreeSetD} />
       <p>참신세벌식 배열에서 왼손 검지의 연타를 막기 위해, 종성 ㄷ·ㅈ·ㅍ을 숫자 행으로 이동한 배열입니다.</p>
       <ul>
