@@ -6,10 +6,7 @@ import { dugyeobE } from "../_keyboards/twoset/dugyeobE";
 import { dugyeobEExtended } from "../_keyboards/twoset/dugyeobEExtended";
 import { dujulE } from "../_keyboards/twoset/dujulE";
 import { dujulEExtended } from "../_keyboards/twoset/dujulEExtended";
-import { shinThreeSet } from "../_keyboards/threeset-shin/shinThreeSet";
-import { threeSetSimplePhone } from "../_keyboards/threeset-mobile/threeSetSimple";
 import TableOfContents, { type TocConfig } from "@/app/components/table-of-contents";
-import VirtualKeyboard from "@/app/components/virtualKeyboard";
 import Link from "next/link";
 
 export default function Layouts() {
@@ -85,9 +82,6 @@ export default function Layouts() {
         <li>대체 시프트 기능: <code>shift</code>&nbsp;키와 다른 키를 동시에 눌러 윗글쇠를 입력하는 대신, 낱자를 먼저 입력하고 대체 시프트 키 <code>(⇧)</code>를 누르면 쌍자음이나 ㅒ, ㅖ가 입력됩니다. 대체 시프트 키가 작동하지 않는 상황에서는 ‘/’가 입력됩니다.</li>
       </ul>
       <p><a href="https://blog.naver.com/eekdland/224288483666" target="_blank">자세한 정보 ›</a></p>
-
-      <VirtualKeyboard name="신세벌식 iPhone" labelData={shinThreeSet.phone!.rows} />
-      <VirtualKeyboard name="세벌식 단모음 iPhone" labelData={threeSetSimplePhone} />
     </article>
   )
 }
