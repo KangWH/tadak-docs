@@ -1,7 +1,7 @@
 export type KeyboardImageTheme = 'light' | 'dark'
 
 /** 저장되는 이미지의 긴 변 길이(px) */
-const IMAGE_LONG_SIDE = 2400
+const IMAGE_LONG_SIDE = 4096
 
 interface TextLine {
   text: string;
