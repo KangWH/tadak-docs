@@ -42,7 +42,7 @@ const hardware: KeyLabel[][] = [
     {keyCode: 'k', bottomLabels: [{label: 'ㄱ', labelType: 'leading'}], topLabels: [{label: '"'}]},
     {keyCode: 'l', bottomLabels: [{label: 'ㅈ', labelType: 'leading'}], topLabels: [{label: ';'}]},
     {keyCode: ';', bottomLabels: [{label: 'ㅂ', labelType: 'leading'}], topLabels: [{label: ':'}]},
-    {keyCode: '\'', bottomLabels: [{label: ','}], topLabels: [{label: '/'}]},
+    {keyCode: '\'', bottomLabels: [{label: '.'}], topLabels: [{label: '/'}]},
   ],
   [
     {keyCode: 'z', bottomLabels: [{label: 'ㅁ', labelType: 'trailing'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]},
@@ -54,7 +54,7 @@ const hardware: KeyLabel[][] = [
     {keyCode: 'm', bottomLabels: [{label: 'ㅎ', labelType: 'leading'}], topLabels: [{label: '…'}]},
     {keyCode: ',', bottomLabels: [{label: 'ㅌ', labelType: 'leading'}, {label: 'ㅗ', labelType: 'vowel'}], topLabels: [{label: '<'}]},
     {keyCode: '.', bottomLabels: [{label: 'ㅋ', labelType: 'leading'}, {label: 'ㅗ', labelType: 'vowel'}], topLabels: [{label: '>'}]},
-    {keyCode: '/', bottomLabels: [{label: '.'}], topLabels: [{label: '?'}]},
+    {keyCode: '/', bottomLabels: [{label: ','}], topLabels: [{label: '?'}]},
   ],
 ]
 
