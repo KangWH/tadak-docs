@@ -8,13 +8,15 @@ interface VirtualKeyboardProps {
   labelData: VirtualKeyLabel[][];
   hideTopLabels?: boolean;
   narrowTopRow?: boolean;
+  /** 스페이스 바 오른쪽에 놓이는 키 */
+  spaceRowKey?: VirtualKeyLabel;
 }
 
 export type VirtualKeyContent =
   | { kind: 'label'; labelData: KeyLabel }
   | { kind: 'special'; labelData: SpecialKeyType }
   | { kind: 'empty' }
-type SpecialKeyType = 'delete' | 'return' | 'tab' | 'shift' | 'caps' | 'dismiss' | 'emoji' | 'globe'
+export type SpecialKeyType = 'delete' | 'return' | 'tab' | 'shift' | 'caps' | 'dismiss' | 'emoji' | 'globe'
 
 type VirtualKeyboardType =
   | 'pad13'
@@ -53,23 +55,38 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
 
   const isPhoneLayout = ['keypad', 'keypadWithSyllableBreak', 'phone', undefined].includes(props.keyboardType)
 
+  // 스페이스 바가 있는 행을 포함한 행 수
+  const isFixedHeight = ['keypad', 'keypadWithSyllableBreak', 'tabular'].includes(props.keyboardType ?? 'phone')
+  const totalRows = isFixedHeight ? 4 : props.labelData.length + (props.narrowTopRow ? 0.75 : 1)
+
   let keyboardWidthClass = 'w-80 md:w-96 lg:w-120'
+  // base height * 4
   let keyboardHeightClass = 'h-40 md:h-48 lg:h-60'
+  if (totalRows >= 5) {
+    // base height * 5
+    keyboardHeightClass = 'h-50 md:h-60 lg:h-75'
+  } else if (totalRows > 4) {
+    // base height * 4.75
+    keyboardHeightClass = 'h-47.5 md:h-57 lg:h-71.25'
+  }
   switch (props.keyboardType) {
   case 'pad13':
-    // base width * 14.5, base height * 4.75
+    // base width * 14.5
     keyboardWidthClass = 'w-145 md:w-174 lg:w-217.5'
-    keyboardHeightClass = 'h-47.5 md:h-57 lg:h-71.25'
     break
   case 'pad11':
-    // base width * 12.5, base height * 4
+    // base width * 12.5
     keyboardWidthClass = 'w-125 md:w-156.25 lg:w-187.5'
     break
   case 'pad9':
-    // base width * 11.25, base height * 4
+    // base width * 11.25
     keyboardWidthClass = 'w-112.5 md:w-135 lg:w-168.75'
     break
   }
+
+  const spaceRowKey = (width: number) => props.spaceRowKey?.content.kind === 'label' && (
+    <Key labelData={props.spaceRowKey.content.labelData} hideTopLabels={props.hideTopLabels} flexibleSized={true} style={{ flex: `0 0 ${width * 100}%` }} />
+  )
 
   let topRowMatrix = <div className={`${props.narrowTopRow ? 'flex-0.75' : 'flex-1'} flex flex-row`}>
     {props.labelData[0].map((key, column) => {
@@ -136,6 +153,7 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
                 <SpecialKey widthClass="" label="123" flexibleSized={true} style={{ flex: '0 0 12.5%'}} />
                 <SpecialKey widthClass="" label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: '0 0 12.5%' }} />
                 <SpecialKey widthClass="" label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                {spaceRowKey(0.125)}
                 <SpecialKey widthClass="" label={getSpecialKeyLabel('return')} flexibleSized={true} style={{ flex: '0 0 25%' }} />
               </>
             )}
@@ -145,6 +163,7 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
                 <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/11.25 * 100}%` }} />
                 <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                {spaceRowKey(1 / 11.25)}
                 <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/11.25 * 100}%` }} />
               </>
@@ -155,6 +174,7 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
                 <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${1/12.5 * 100}%` }} />
                 <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                {spaceRowKey(1 / 12.5)}
                 <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${1.5/12.5 * 100}%` }} />
               </>
@@ -165,6 +185,7 @@ export default function VirtualKeyboard(props: VirtualKeyboardProps) {
                 <SpecialKey label=".?123" flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('emoji')} flexibleSized={true} style={{ flex: `0 0 ${4.25/3/14.5 * 100}%` }} />
                 <SpecialKey label="" flexibleSized={true} style={{ flexGrow: 1 }} />
+                {spaceRowKey(1 / 14.5)}
                 <SpecialKey label="123" flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
                 <SpecialKey label={getSpecialKeyLabel('dismiss')} flexibleSized={true} style={{ flex: `0 0 ${4.25/2/14.5 * 100}%` }} />
               </>

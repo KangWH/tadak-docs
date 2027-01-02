@@ -1,6 +1,6 @@
-import Keyboard from "@/app/components/keyboard";
-import { threeSet391Layout } from "./kong/threeSetKongLayouts";
-import { shinThreeSetLayout } from "./shin/threeSetShinLayouts";
+import LayoutKeyboard from "@/app/components/layoutKeyboard";
+import { threeSet391 } from "../_keyboards/threeset-kong/threeSet391";
+import { shinThreeSet } from "../_keyboards/threeset-shin/shinThreeSet";
 import Link from "next/link";
 
 export default function Layouts() {
@@ -12,14 +12,14 @@ export default function Layouts() {
       <h3>공병우 박사의 3-90·3-91 배열</h3>
       <p>공병우 박사가 타자기용 세벌식 배열을 개발한 이후, 이를 바탕으로 1990년과 1991년에 각각 컴퓨터용 세벌식 배열인 3-90과 3-91 배열이 공개되었습니다. 두 배열 모두 한글을 입력하는 데 숫자 행에 있는 키까지 사용했기에, 배열을 익히는 것이 두벌식보다 어렵고 숫자를 입력하는 것이 불편하다는 단점이 있습니다.</p>
       <div className="h-4"></div>
-      <Keyboard name="세벌식 3-91" labelData={threeSet391Layout} />
+      <LayoutKeyboard name="세벌식 3-91" layout={threeSet391} />
       <p>위 배열은 가장 대표적인 세벌식 배열로, 공병우 박사가 개발한 3-91 배열입니다.</p>
       <p>공병우 박사가 개발한 3-90 및 3-91 배열과, 여기에서 파생된 배열들에 대한 자세한 설명은 <Link href="threeset/kong">공병우 세벌식</Link> 문서를 참조하십시오.</p>
 
       <h3>신광조의 신세벌식 배열</h3>
       <p>1995년, 신광조는 공병우 배열의 한글 배치를 바탕으로 신세벌식 배열을 공개하였습니다. 왼손의 키가 상황에 따라 중성과 종성 중 적절한 것을 자동으로 입력하도록 설계하여, 숫자 행과 shift 키 없이도 현대 한글 음절을 온전히 입력할 수 있게 되었습니다. 이처럼 하나의 키가 상황에 따라 다른 낱자를 입력하는 기능을 <strong>갈마들이</strong>라고 부릅니다.</p>
       <div className="h-4"></div>
-      <Keyboard name="신세벌식" labelData={shinThreeSetLayout} />
+      <LayoutKeyboard name="신세벌식" layout={shinThreeSet} />
       <p>위 배열은 신광조가 개발한 신세벌식 배열입니다.</p>
       <p>신광조가 개발한 신세벌식 배열과, 여기에서 파생된 배열들에 대한 자세한 설명은 <Link href="threeset/shin">신광조 세벌식</Link> 문서를 참조하십시오.</p>
 

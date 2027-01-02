@@ -1,8 +1,15 @@
 'use client'
 
 import TableOfContents, { type TocConfig } from "@/app/components/table-of-contents";
-import VirtualKeyboard, { VirtualKeyLabel } from "@/app/components/virtualKeyboard";
-import { cheonjiin, cheonjiinPlus, dujulESimple, dujulESimplePad11, dujulESimplePad9, motorola, muiSimple, muiSimplePad11, muiSimplePad9, naratgeul, twoSetSimple, twoSetSimplePad11, twoSetSimplePad9, vega } from "./mobileTwoSetLayouts";
+import VirtualKeyboard from "@/app/components/virtualKeyboard";
+import { cheonjiin } from "../../_keyboards/twoset-mobile/cheonjiin";
+import { cheonjiinPlus } from "../../_keyboards/twoset-mobile/cheonjiinPlus";
+import { vega } from "../../_keyboards/twoset-mobile/vega";
+import { naratgeul } from "../../_keyboards/twoset-mobile/naratgeul";
+import { motorola } from "../../_keyboards/twoset-mobile/motorola";
+import { twoSetSimple, twoSetSimplePad11, twoSetSimplePad9 } from "../../_keyboards/twoset-mobile/twoSetSimple";
+import { muiSimple, muiSimplePad11, muiSimplePad9 } from "../../_keyboards/twoset-mobile/muiSimple";
+import { dujulESimple, dujulESimplePad11, dujulESimplePad9 } from "../../_keyboards/twoset-mobile/dujulESimple";
 import Link from "next/link";
 import { useKeyboardDevice } from "@/app/components/keyboardDevice";
 
@@ -29,108 +36,6 @@ const toc: TocConfig = {
     },
   ],
 }
-
-let phoneThreeSet390: VirtualKeyLabel[][] = [
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'trailing'}], topLabels: [{label: 'ㅈ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅆ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅑ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅢ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'leading'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'trailing'}], topLabels: [{label: 'ㅍ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'trailing'}], topLabels: [{label: 'ㅌ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅕ', labelType: 'vowel'}], topLabels: [{label: 'ㅋ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'leading'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'trailing'}], topLabels: [{label: 'ㄷ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'trailing'}], topLabels: [{label: 'ㄶ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅣ', labelType: 'vowel'}], topLabels: [{label: 'ㄺ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅏ', labelType: 'vowel'}], topLabels: [{label: 'ㄲ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'leading'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {content: {kind: 'special', labelData: 'shift'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'trailing'}], topLabels: [{label: 'ㅊ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'trailing'}], topLabels: [{label: 'ㅄ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅔ', labelType: 'vowel'}], topLabels: [{label: 'ㄻ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}], topLabels: [{label: 'ㅀ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'delete'}},
-  ],
-]
-
-let shinThreeSetPhone: VirtualKeyLabel[][] = [
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'trailing'}], topLabels: [{label: 'ㅍ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'trailing'}], topLabels: [{label: 'ㅌ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅕ', labelType: 'vowel'}], topLabels: [{label: 'ㅋ', labelType: 'trailing'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅐ', labelType: 'vowel'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅓ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄹ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄷ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'leading'}], topLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'leading'}], topLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'leading'}], topLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {width: 0.5, content: {kind: 'empty'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'trailing'}], topLabels: [{label: 'ㅒ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'trailing'}], topLabels: [{label: 'ㅖ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'trailing'}], topLabels: [{label: 'ㅣ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'trailing'}], topLabels: [{label: 'ㅏ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅍ', labelType: 'trailing'}], topLabels: [{label: 'ㅡ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄴ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅇ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅈ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅂ', labelType: 'leading'}]}}},
-    {width: 0.5, content: {kind: 'empty'}},
-  ],
-  [
-    {content: {kind: 'special', labelData: 'shift'}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅁ', labelType: 'trailing'}], topLabels: [{label: 'ㅠ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㄱ', labelType: 'trailing'}], topLabels: [{label: 'ㅛ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅊ', labelType: 'trailing'}], topLabels: [{label: 'ㅔ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'trailing'}], topLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅆ', labelType: 'trailing'}], topLabels: [{label: 'ㅜ', labelType: 'vowel'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅅ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅎ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅌ', labelType: 'leading'}]}}},
-    {content: {kind: 'label', labelData: {bottomLabels: [{label: 'ㅋ', labelType: 'leading'}], topLabels: [{label: 'ㅗ', labelType: 'vowel'}]}}},
-    {content: {kind: 'special', labelData: 'delete'}},
-  ],
-]
 
 export default function Layouts() {
   const { device, setDevice: _ } = useKeyboardDevice()

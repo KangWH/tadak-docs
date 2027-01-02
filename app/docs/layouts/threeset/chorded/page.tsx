@@ -1,5 +1,7 @@
-import Keyboard from "@/app/components/keyboard";
-import { threeSetAhnmataeLayout, threeSetSemoELayout, threeSetSemoEOldLayout } from "./chordedThreeSetLayouts";
+import LayoutKeyboard from "@/app/components/layoutKeyboard";
+import { threeSetAhnmatae } from "../../_keyboards/threeset-chorded/threeSetAhnmatae";
+import { threeSetSemoE } from "../../_keyboards/threeset-chorded/threeSetSemoE";
+import { threeSetSemoEOld } from "../../_keyboards/threeset-chorded/threeSetSemoEOld";
 
 export default function Layouts() {
   return (
@@ -13,7 +15,7 @@ export default function Layouts() {
       <p>일반적인 키보드에서 낱자를 입력하는 데 사용할 수 있는 키는 30여 개이고, 한글은 기본자만 따져도 초성 14개, 중성 10개, 종성 14개로 총 38개이므로, 모든 낱자를 키에 하나씩 대응하는 것은 어렵습니다. 따라서 여러 키의 조합으로 다른 낱자를 만드는 방식을 사용합니다. 이때 모아치기 배열에서는 함께 누른 키들의 입력 순서는 중요하지 않습니다.</p>
 
       <h3>안마태 소리 글판</h3>
-      <Keyboard labelData={threeSetAhnmataeLayout} />
+      <LayoutKeyboard layout={threeSetAhnmatae} />
       <p>안마태 신부가 개발한 배열로, 왼쪽 위에는 초성, 오른쪽 위에는 중성, 아래쪽에는 종성 키가 배치되어 있는 배열입니다.</p>
       <p>낱자를 입력하는 기본 규칙은 다음과 같습니다.</p>
       <ul>
@@ -24,7 +26,7 @@ export default function Layouts() {
       </ul>
 
       <h3>세모이 (세벌식 모아치기 e)</h3>
-      <Keyboard labelData={threeSetSemoELayout} />
+      <LayoutKeyboard layout={threeSetSemoE} />
       <p>신세기가 공병우 세벌식 배열을 바탕으로 만든 모아치기 배열입니다.</p>
       <p>낱자를 입력하는 기본 규칙은 다음과 같습니다.</p>
       <ul>
@@ -67,7 +69,7 @@ export default function Layouts() {
       <p><a href="https://blog.naver.com/eekdland/220526834927" target="_blank">자세한 정보 ›</a></p>
 
       <h3>세모이 (세벌식 모아치기 e) 옛한글</h3>
-      <Keyboard labelData={threeSetSemoEOldLayout} />
+      <LayoutKeyboard layout={threeSetSemoEOld} />
       <p>세모이 배열의 옛한글 지원 버전입니다. 모아치기 배열 특성상 모든 옛한글 낱자의 조합을 지원하지는 않으나, 자주 사용되는 낱자는 조합이 가능합니다. 현대 한글 배열과 달리, 옛한글 배열은 약어 기능을 지원하지 않습니다.</p>
       <p>현대 한글 배열의 입력법에 더하여, 다음의 조합으로 옛한글 낱자를 입력할 수 있습니다.</p>
       <ul>
